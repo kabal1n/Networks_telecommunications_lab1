@@ -116,13 +116,6 @@ def main():
         client_socket.close()
         return
 
-    receive_thread = threading.Thread(
-        target=receive_messages,
-        args=(client_socket,),
-        daemon=True
-    )
-    receive_thread.start()
-
     print("\nКоманды:")
     print("/list       - запросить список пользователей")
     print("/group      - выбрать группу получателей")
@@ -130,7 +123,13 @@ def main():
     print("/groupmode  - переключиться в режим группового чата")
     print("/show       - показать текущий режим и текущую группу")
     print("/exit       - выйти")
-    print("Любой другой текст будет отправлен в соответствии с текущим режимом.\n")
+
+    receive_thread = threading.Thread(
+        target=receive_messages,
+        args=(client_socket,),
+        daemon=True
+    )
+    receive_thread.start()
 
     try:
         while True:

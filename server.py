@@ -2,7 +2,7 @@ import socket
 import threading
 
 
-clients = {}  # имя_клиента -> сокет
+clients = {}
 clients_lock = threading.Lock()
 
 
